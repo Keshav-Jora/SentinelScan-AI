@@ -1,0 +1,79 @@
+"""Central configuration for SentinelScan."""
+from pathlib import Path
+
+APP_NAME = "SENTINELSCAN"
+APP_VERSION = "2.0.0"
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+EVENTS_FILE = DATA_DIR / "events.csv"
+SETTINGS_FILE = DATA_DIR / "settings.json"
+BASELINE_FILE = DATA_DIR / "ultrasonic_baseline.json"
+IMAGE_DIR = DATA_DIR / "images"
+REFERENCE_IMAGE_FILE = IMAGE_DIR / "visual_reference.jpg"
+MODEL_DIR = DATA_DIR / "models"
+OBJECT_DETECTOR_MODEL = MODEL_DIR / "object_detection_nanodet_2022nov.onnx"
+DETECTOR_MODEL_TYPE = "nanodet"
+
+WINDOW_WIDTH = 1360
+WINDOW_HEIGHT = 820
+MIN_WIDTH = 980
+MIN_HEIGHT = 650
+
+# Discover the connected Arduino by enumerating serial devices. If more than
+# one port is present, choose its device name in dashboard Settings.
+ARDUINO_PORT = "AUTO"
+BAUD_RATE = 9600
+SERIAL_TIMEOUT = 0.25
+SERIAL_RESET_DELAY = 1.8
+SERIAL_TELEMETRY_TIMEOUT = 5.0
+SERIAL_RECONNECT_DELAYS_SECONDS = (1.0, 2.0, 5.0, 10.0, 30.0)
+RADAR_ANGLE_DISTANCE_MAX_GAP_SECONDS = 0.75
+
+DETECTION_DISTANCE_CM = 30.0
+RESET_DISTANCE_CM = 35.0
+MAX_VALID_DISTANCE_CM = 400.0
+BASELINE_TOLERANCE_CM = 8.0
+BASELINE_MIN_SAMPLES = 3
+VISUAL_CHANGE_THRESHOLD = 0.03
+CAMERA_CAPTURE_FPS = 20.0
+CAMERA_RENDER_FPS = 20.0
+VISION_PROCESS_FPS = 5.0
+VISION_MIN_PROCESS_FPS = 2.0
+VISION_STATIC_FALLBACK_FPS = 4.0
+VISION_LOW_RESOURCE_FPS = 0.5
+VISION_BALANCED_FPS = 5.0
+VISION_QUALITY_FPS = 8.0
+DETECTOR_CONFIDENCE = 0.40
+DETECTOR_NMS_THRESHOLD = 0.50
+RESOURCE_CONSCIOUS_MODE = True
+RESOURCE_CPU_THROTTLE_PERCENT = 90.0
+RESOURCE_LOW_MEMORY_GIB = 1.25
+VISION_MAX_INPUT_AGE_SECONDS = 0.75
+VISION_RESULT_STALE_SECONDS = 1.0
+VISION_OVERLAY_MAX_AGE_SECONDS = 1.5
+TELEMETRY_STALE_SECONDS = 1.5
+FUSION_WINDOW_SECONDS = 3.0
+EVENT_DEBOUNCE_SECONDS = 10.0
+
+RADAR_MIN_ANGLE = 20
+RADAR_MAX_ANGLE = 160
+
+COLORS = {
+    "background": "#090D12",
+    "sidebar": "#0D1319",
+    "panel": "#111A22",
+    "panel_alt": "#18232C",
+    "border": "#26343D",
+    "text": "#E7F0F3",
+    "muted": "#91A1AA",
+    "blue": "#3B82F6",
+    "cyan": "#22D3EE",
+    "violet": "#8B5CF6",
+    "amber": "#F2B84B",
+    "green": "#18C37E",
+    "yellow": "#F2B84B",
+    "red": "#F05B68",
+    "radar_bg": "#0A1218",
+    "radar_grid": "#213B3D",
+}

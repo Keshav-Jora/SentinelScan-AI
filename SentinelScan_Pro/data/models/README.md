@@ -16,10 +16,10 @@ Chakaravarthy and OpenCV. The NanoDet decoder follows the model's documented
 regression decode, and class-wise NMS conventions.
 
 The project uses the local ONNX files through ONNX Runtime's CPU execution
-provider. No model service or cloud endpoint is used. Model licensing permits
-the intended local use; include the upstream Apache license text and required
-notices if redistributing a packaged bundle. This folder links to upstream
-license sources but does not include a local copy of the full license text.
+provider. No model service or cloud endpoint is used. The upstream Apache 2.0
+license text for each model directory is included beside the files as
+`LICENSE-NANODET.txt` and `LICENSE-YOLOX.txt`. Keep those notices with the
+corresponding model weights when redistributing them.
 
 ## Upstream sources
 

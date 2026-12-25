@@ -27,7 +27,9 @@ No project-level `LICENSE` was present. A project license was not added because 
 
 ## Git publication follow-up
 
-The empty nested `SentinelScan_Pro/.git` directory was verified to contain no commits, refs, tags, or remote configuration, then moved intact to an external local backup. The outer repository now tracks the project files on `feature/sentinel-scan-initial-release`; that branch was pushed to `origin`. The `main` branch was not merged or pushed.
+The empty nested `SentinelScan_Pro/.git` directory was verified to contain no commits, refs, tags, or remote configuration, then moved intact to an external local backup. The outer repository tracks the project files on `feature/sentinel-scan-initial-release`. Because GitHub had no `main` ref, a new `main` ref was created at the shared initial `.gitignore` commit; no feature changes were merged into it. Pull request [#1](https://github.com/Keshav-Jora/SentinelScan-AI/pull/1) is open from the feature branch to `main`.
+
+Repository metadata review found that the description already matched the recommended project description. The suggested Python, Arduino, computer-vision, OpenCV, embedded-systems, ultrasonic-sensor, object-detection, and serial-communication topics were added. The default branch remains `feature/sentinel-scan-initial-release` until the owner decides how to handle the open pull request.
 
 ## README presentation audit follow-up
 

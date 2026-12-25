@@ -2,7 +2,7 @@
 
 ## Scope and repository state
 
-This review inspected the source, firmware, tests, configuration, supplied documentation, and local data in the workspace on 2026-12-25. The Git worktree is rooted one level above this project directory (`SentinelScan_Pro_v2`). It has an unborn `main` branch, no commits, no configured remote, and the entire `SentinelScan_Pro/` project appears as untracked content. No existing tracked project history or user-authored tracked diff was present to preserve.
+This review inspected the source, firmware, tests, configuration, supplied documentation, and local data in the workspace on 2026-12-25. At the start of the review, the outer Git worktree was rooted at `SentinelScan_Pro_v2`, on an unborn `main` branch with no commits or configured remote. The project was untracked, and no existing tracked project history or user-authored tracked diff was present to preserve.
 
 The application source is already separated into dashboard, camera, vision, serial, sensor logic, radar, event storage, and runtime configuration modules. The executable entry point is `Python/dashboard.py`; the Arduino sketch is `Arduino/SentinelScan_Final/SentinelScan_Final.ino`. Paths in `Python/config.py` resolve relative to the project directory. Keeping the existing project subdirectory avoids a broad path-sensitive move.
 
@@ -25,6 +25,10 @@ Two ONNX files are present: NanoDet-Plus (about 3.8 MB) and YOLOX-S (about 35.9 
 
 No project-level `LICENSE` was present. A project license was not added because copyright ownership and authorization to license the source have not been established. No credentials were found in the inspected settings; current settings contain defaults such as `AUTO`, camera index 0, and numeric detector thresholds. This review did not perform a comprehensive historical secret scan of every binary or ignored environment file.
 
+## Git publication follow-up
+
+The empty nested `SentinelScan_Pro/.git` directory was verified to contain no commits, refs, tags, or remote configuration, then moved intact to an external local backup. The outer repository now tracks the project files on `feature/sentinel-scan-initial-release`; that branch was pushed to `origin`. The `main` branch was not merged or pushed.
+
 ## Findings and limitations
 
 | Area | Finding | Action / remaining limit |
@@ -37,8 +41,8 @@ No project-level `LICENSE` was present. A project license was not added because 
 | Detection | NanoDet-Plus is configured for local CPU inference; YOLOX-S is retained for comparisons/tests. | No labeled representative dataset exists; no project-specific accuracy claim can be made. |
 | Radar and fusion | Radar is driven by ultrasonic readings; temporal observations can be presented without claiming spatial association. | No camera-to-servo calibration exists. |
 | Documentation | Prior README contained useful implementation detail, but the repo needed clear setup, architecture, privacy, structure, and contribution guidance in one entry point. | Reworked README and added contribution guidance; implementation map is in `IMPLEMENTATION_TRACEABILITY.md`. |
-| Licensing | Model notes cite separate upstream model terms; project ownership is unknown. | No project license added. Verify ownership and third-party notices before public distribution. |
-| Git publishing | The Git root has no commit history and no remote. | Do not create a destination, commit, or push until the user confirms the intended GitHub repository. |
+| Licensing | Model assets have separate upstream Apache-2.0 terms; project ownership is unknown. | Included each model-specific license text. No project license added without ownership authorization. |
+| Git publishing | The initial workspace had no commits or remote. | User confirmed the destination; the feature branch was committed and pushed without force. |
 
 ## Validation
 

@@ -1,0 +1,40 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+coverage.xml
+
+# Local runtime configuration, evidence, history, logs, and evaluation output
+SentinelScan_Pro/data/settings.json
+SentinelScan_Pro/data/ultrasonic_baseline.json
+SentinelScan_Pro/data/events.csv
+SentinelScan_Pro/data/events_metadata.jsonl
+SentinelScan_Pro/data/images/*
+!SentinelScan_Pro/data/images/.gitkeep
+SentinelScan_Pro/data/logs/*
+SentinelScan_Pro/data/evaluation/*.json
+SentinelScan_Pro/data/evaluation/*.csv
+SentinelScan_Pro/data/evaluation/*.png
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Arduino IDE build artifacts
+build/
+*.hex
+*.elf
+*.eep
+*.map
+*.sym

@@ -29,6 +29,16 @@ No project-level `LICENSE` was present. A project license was not added because 
 
 The empty nested `SentinelScan_Pro/.git` directory was verified to contain no commits, refs, tags, or remote configuration, then moved intact to an external local backup. The outer repository now tracks the project files on `feature/sentinel-scan-initial-release`; that branch was pushed to `origin`. The `main` branch was not merged or pushed.
 
+## README presentation audit follow-up
+
+- The GitHub repository root had no `README.md`, while the full application guide was nested under `SentinelScan_Pro/`. The root therefore lacked a primary landing-page guide.
+- The previous guide described setup from the application folder but did not explain the outer repository layout at the GitHub landing page.
+- The prior guide did not include a repository-tree diagram, an explicit project status/roadmap, or a concise distinction between configured-by-default ONNX inference and user-controlled camera use.
+- Existing event-evidence images are runtime camera captures, not suitable public product screenshots. No safe genuine screenshot was found for the landing page.
+- The new root guide is the primary documentation. The application-folder README is reduced to a pointer to avoid maintaining two full copies.
+- The root guide now has Mermaid system, workflow, and repository-structure diagrams, Windows commands from the actual checkout layout, a hardware boundary, model setup, test instructions, privacy notes, and a roadmap.
+- Claims were checked against `Python/config.py`, `settings_manager.py`, the dashboard entry point, worker modules, firmware, tests, and model notices. In particular, the preview starts in Raw mode; NanoDet is configured in the application and loads from a bundled file; the camera can remain stopped; and the radar displays ultrasonic angle/range without camera-derived coordinates.
+
 ## Findings and limitations
 
 | Area | Finding | Action / remaining limit |
